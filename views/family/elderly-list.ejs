@@ -1,0 +1,31 @@
+<%- include('../partials/header', { title }) %>
+<section class="page-heading">
+  <div>
+    <p class="eyebrow">Cadastro centralizado</p>
+    <h1>Meus idosos</h1>
+    <p>Visualize os perfis cadastrados e acesse a rotina de cuidados.</p>
+  </div>
+  <div class="action-group">
+    <a href="/familia/idosos/novo" class="btn btn-primary">Cadastrar idoso</a>
+  </div>
+</section>
+
+<section class="card-grid">
+  <% if (!elderlies.length) { %>
+    <div class="panel">
+      <p class="empty-state">Nenhum idoso cadastrado ainda.</p>
+    </div>
+  <% } %>
+  <% elderlies.forEach((elderly) => { %>
+    <article class="entity-card">
+      <div>
+        <p class="eyebrow">Perfil assistido</p>
+        <h2><%= elderly.full_name %></h2>
+        <p>Nascimento: <%= new Date(elderly.birth_date).toLocaleDateString('pt-BR') %></p>
+        <p>Gênero: <%= elderly.gender || 'Não informado' %></p>
+      </div>
+      <a href="/familia/idosos/<%= elderly.id %>" class="btn btn-secondary">Ver detalhes</a>
+    </article>
+  <% }) %>
+</section>
+<%- include('../partials/footer') %>

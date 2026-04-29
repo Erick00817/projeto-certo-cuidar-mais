@@ -1,0 +1,58 @@
+<%- include('../partials/header', { title }) %>
+<section class="page-heading">
+  <div>
+    <p class="eyebrow">Fila de atendimento</p>
+    <h1>Solicitações recebidas</h1>
+    <p>Avalie as informações do idoso e responda as solicitações pendentes.</p>
+  </div>
+</section>
+
+<section class="list-stack">
+  <% if (!requests.length) { %>
+    <div class="panel"><p class="empty-state">Nenhuma solicitação cadastrada.</p></div>
+  <% } %>
+  <% requests.forEach((request) => { %>
+    <article class="panel request-card">
+      <div class="request-topline">
+        <div>
+          <p class="eyebrow">Solicitação #<%= request.id %></p>
+          <h2><%= request.elderly_name %> • <%= request.family_name %></h2>
+        </div>
+        <span class="status status-<%= request.status.toLowerCase() %>"><%= request.status %></span>
+      </div>
+      <div class="info-grid">
+        <div><span>Data</span><strong><%= new Date(request.service_date).toLocaleDateString('pt-BR') %></strong></div>
+        <div><span>Turno</span><strong><%= request.service_shift %></strong></div>
+        <div><span>Local</span><strong><%= request.location %></strong></div>
+        <div><span>Telefone da família</span><strong><%= request.family_phone %></strong></div>
+      </div>
+      <div class="detail-box">
+        <h3>Observações da família</h3>
+        <p><%= request.notes || 'Sem observações adicionais.' %></p>
+      </div>
+      <div class="detail-box split-box">
+        <div>
+          <h3>Observações de saúde</h3>
+          <p><%= request.health_notes || 'Não informado.' %></p>
+        </div>
+        <div>
+          <h3>Alergias</h3>
+          <p><%= request.allergies || 'Não informado.' %></p>
+        </div>
+      </div>
+      <% if (request.status === 'Pendente') { %>
+        <div class="action-group">
+          <form action="/cuidador/solicitacoes/<%= request.id %>/status" method="POST">
+            <input type="hidden" name="action" value="accept">
+            <button type="submit" class="btn btn-primary">Aceitar</button>
+          </form>
+          <form action="/cuidador/solicitacoes/<%= request.id %>/status" method="POST">
+            <input type="hidden" name="action" value="reject">
+            <button type="submit" class="btn btn-outline danger">Recusar</button>
+          </form>
+        </div>
+      <% } %>
+    </article>
+  <% }) %>
+</section>
+<%- include('../partials/footer') %>

@@ -1,0 +1,68 @@
+<%- include('../partials/header', { title }) %>
+<section class="page-heading">
+  <div>
+    <p class="eyebrow">Área do cuidador</p>
+    <h1>Dashboard do profissional</h1>
+    <p>Gerencie sua vitrine profissional e responda solicitações recebidas.</p>
+  </div>
+  <div class="action-group">
+    <a href="/cuidador/solicitacoes" class="btn btn-primary">Ver solicitações</a>
+  </div>
+</section>
+
+<section class="stats-grid">
+  <article class="stat-card"><span>Total</span><strong><%= counts.total_requests %></strong></article>
+  <article class="stat-card"><span>Pendentes</span><strong><%= counts.pending_requests %></strong></article>
+  <article class="stat-card"><span>Aceitas</span><strong><%= counts.accepted_requests %></strong></article>
+  <article class="stat-card"><span>Recusadas</span><strong><%= counts.refused_requests %></strong></article>
+</section>
+
+<section class="content-grid">
+  <div class="panel">
+    <div class="panel-header">
+      <p class="eyebrow">Perfil público</p>
+      <h2>Resumo profissional</h2>
+    </div>
+    <% if (profile) { %>
+      <div class="info-grid">
+        <div><span>Cidade</span><strong><%= profile.city || 'Não informada' %></strong></div>
+        <div><span>Experiência</span><strong><%= profile.experience_years %> anos</strong></div>
+        <div><span>Valor/hora</span><strong>R$ <%= Number(profile.hourly_rate).toFixed(2) %></strong></div>
+        <div><span>Disponibilidade</span><strong><%= profile.availability_status %></strong></div>
+      </div>
+      <div class="detail-box">
+        <h3>Mini bio</h3>
+        <p><%= profile.bio %></p>
+      </div>
+    <% } else { %>
+      <p class="empty-state">Perfil profissional não encontrado.</p>
+    <% } %>
+  </div>
+
+  <div class="panel">
+    <div class="panel-header between">
+      <div>
+        <p class="eyebrow">Últimas entradas</p>
+        <h2>Solicitações recentes</h2>
+      </div>
+      <a href="/cuidador/solicitacoes" class="text-link">Abrir lista</a>
+    </div>
+    <% if (!requests.length) { %>
+      <p class="empty-state">Nenhuma solicitação recebida ainda.</p>
+    <% } else { %>
+      <div class="list-stack">
+        <% requests.forEach((request) => { %>
+          <article class="list-card no-link">
+            <div>
+              <h3><%= request.elderly_name %></h3>
+              <p>Família: <%= request.family_name %></p>
+              <p><%= new Date(request.service_date).toLocaleDateString('pt-BR') %> • <%= request.service_shift %> • <%= request.location %></p>
+            </div>
+            <span class="status status-<%= request.status.toLowerCase() %>"><%= request.status %></span>
+          </article>
+        <% }) %>
+      </div>
+    <% } %>
+  </div>
+</section>
+<%- include('../partials/footer') %>

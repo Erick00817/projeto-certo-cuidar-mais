@@ -1,0 +1,83 @@
+<%- include('../partials/header', { title }) %>
+<section class="page-heading">
+  <div>
+    <p class="eyebrow">Área do familiar</p>
+    <h1>Dashboard do responsável</h1>
+    <p>Gerencie idosos, rotina básica e solicitações enviadas para cuidadores.</p>
+  </div>
+  <div class="action-group">
+    <a href="/familia/idosos/novo" class="btn btn-primary">Cadastrar idoso</a>
+    <a href="/familia/cuidadores" class="btn btn-secondary">Buscar cuidador</a>
+  </div>
+</section>
+
+<section class="stats-grid">
+  <article class="stat-card"><span>Idosos</span><strong><%= counts.total_elderlies %></strong></article>
+  <article class="stat-card"><span>Solicitações</span><strong><%= counts.total_requests %></strong></article>
+  <article class="stat-card"><span>Pendentes</span><strong><%= counts.pending_requests %></strong></article>
+  <article class="stat-card"><span>Tarefas abertas</span><strong><%= counts.pending_tasks %></strong></article>
+</section>
+
+<section class="content-grid">
+  <div class="panel">
+    <div class="panel-header between">
+      <div>
+        <p class="eyebrow">Cadastro de idosos</p>
+        <h2>Registros recentes</h2>
+      </div>
+      <a href="/familia/idosos" class="text-link">Ver todos</a>
+    </div>
+    <% if (!recentElderlies.length) { %>
+      <p class="empty-state">Nenhum idoso cadastrado até o momento.</p>
+    <% } else { %>
+      <div class="list-stack">
+        <% recentElderlies.forEach((elderly) => { %>
+          <a class="list-card" href="/familia/idosos/<%= elderly.id %>">
+            <div>
+              <h3><%= elderly.full_name %></h3>
+              <p>Nascimento: <%= new Date(elderly.birth_date).toLocaleDateString('pt-BR') %></p>
+            </div>
+            <span class="pill">Perfil</span>
+          </a>
+        <% }) %>
+      </div>
+    <% } %>
+  </div>
+
+  <div class="panel">
+    <div class="panel-header between">
+      <div>
+        <p class="eyebrow">Intermediação</p>
+        <h2>Últimas solicitações</h2>
+      </div>
+      <a href="/familia/cuidadores" class="text-link">Nova solicitação</a>
+    </div>
+    <% if (!recentRequests.length) { %>
+      <p class="empty-state">Você ainda não enviou solicitações.</p>
+    <% } else { %>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Idoso</th>
+              <th>Cuidador</th>
+              <th>Data</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% recentRequests.forEach((request) => { %>
+              <tr>
+                <td><%= request.elderly_name %></td>
+                <td><%= request.caregiver_name %></td>
+                <td><%= new Date(request.service_date).toLocaleDateString('pt-BR') %> • <%= request.service_shift %></td>
+                <td><span class="status status-<%= request.status.toLowerCase() %>"><%= request.status %></span></td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    <% } %>
+  </div>
+</section>
+<%- include('../partials/footer') %>

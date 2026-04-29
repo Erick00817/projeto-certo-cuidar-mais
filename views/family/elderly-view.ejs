@@ -1,0 +1,102 @@
+<%- include('../partials/header', { title }) %>
+<section class="page-heading">
+  <div>
+    <p class="eyebrow">Perfil do idoso</p>
+    <h1><%= elderly.full_name %></h1>
+    <p>Rotina básica, observações de saúde e tarefas cadastradas.</p>
+  </div>
+  <div class="action-group">
+    <a href="/familia/cuidadores" class="btn btn-secondary">Solicitar cuidador</a>
+  </div>
+</section>
+
+<section class="content-grid single-sidebar">
+  <div class="panel">
+    <div class="panel-header">
+      <p class="eyebrow">Resumo do perfil</p>
+      <h2>Informações essenciais</h2>
+    </div>
+    <div class="info-grid">
+      <div><span>Data de nascimento</span><strong><%= new Date(elderly.birth_date).toLocaleDateString('pt-BR') %></strong></div>
+      <div><span>Gênero</span><strong><%= elderly.gender || 'Não informado' %></strong></div>
+      <div><span>Contato de emergência</span><strong><%= elderly.emergency_contact_name || 'Não informado' %></strong></div>
+      <div><span>Telefone</span><strong><%= elderly.emergency_contact_phone || 'Não informado' %></strong></div>
+    </div>
+    <div class="detail-box">
+      <h3>Observações de saúde</h3>
+      <p><%= elderly.health_notes || 'Nenhuma observação cadastrada.' %></p>
+    </div>
+    <div class="detail-box">
+      <h3>Alergias e restrições</h3>
+      <p><%= elderly.allergies || 'Nenhuma alergia cadastrada.' %></p>
+    </div>
+  </div>
+
+  <aside class="panel">
+    <div class="panel-header">
+      <p class="eyebrow">Nova tarefa</p>
+      <h2>Rotina de cuidados</h2>
+    </div>
+    <form action="/familia/idosos/<%= elderly.id %>/tarefas" method="POST" class="stack-form">
+      <label>
+        Título da tarefa
+        <input type="text" name="title" placeholder="Ex.: Medicação matinal" required>
+      </label>
+      <label>
+        Descrição
+        <textarea name="description" rows="3"></textarea>
+      </label>
+      <label>
+        Período
+        <select name="scheduled_period">
+          <option value="Manhã">Manhã</option>
+          <option value="Tarde">Tarde</option>
+          <option value="Noite">Noite</option>
+          <option value="Livre">Livre</option>
+        </select>
+      </label>
+      <label>
+        Prioridade
+        <select name="priority">
+          <option value="Baixa">Baixa</option>
+          <option value="Média">Média</option>
+          <option value="Alta">Alta</option>
+        </select>
+      </label>
+      <button type="submit" class="btn btn-primary btn-block">Adicionar tarefa</button>
+    </form>
+  </aside>
+</section>
+
+<section class="panel">
+  <div class="panel-header between">
+    <div>
+      <p class="eyebrow">Acompanhamento</p>
+      <h2>Tarefas cadastradas</h2>
+    </div>
+  </div>
+  <% if (!tasks.length) { %>
+    <p class="empty-state">Nenhuma tarefa cadastrada para este idoso.</p>
+  <% } else { %>
+    <div class="list-stack">
+      <% tasks.forEach((task) => { %>
+        <article class="task-card <%= task.status === 'Concluída' ? 'done' : '' %>">
+          <div>
+            <div class="task-topline">
+              <h3><%= task.title %></h3>
+              <span class="pill"><%= task.priority %></span>
+            </div>
+            <p><%= task.description || 'Sem descrição adicional.' %></p>
+            <small>Período: <%= task.scheduled_period || 'Livre' %> • Status: <%= task.status %></small>
+          </div>
+          <% if (task.status !== 'Concluída') { %>
+            <form action="/familia/idosos/<%= elderly.id %>/tarefas/<%= task.id %>/concluir" method="POST">
+              <button type="submit" class="btn btn-secondary">Concluir</button>
+            </form>
+          <% } %>
+        </article>
+      <% }) %>
+    </div>
+  <% } %>
+</section>
+<%- include('../partials/footer') %>

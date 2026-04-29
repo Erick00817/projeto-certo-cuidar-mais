@@ -1,0 +1,36 @@
+<%- include('../partials/header', { title }) %>
+<section class="auth-grid">
+  <div class="hero-card">
+    <p class="eyebrow">Cuidado conectado</p>
+    <h1>Um cuidado mais organizado, humano e seguro.</h1>
+    <p>
+      O Cuida+ aproxima famílias e cuidadores com uma experiência digital elegante,
+      inspirada no padrão visual de hospitais premium e serviços de saúde de alto nível.
+    </p>
+    <ul class="feature-list">
+      <li>Cadastro de familiar e cuidador</li>
+      <li>Gestão de idosos vinculados à família</li>
+      <li>Solicitação e resposta de atendimento</li>
+    </ul>
+  </div>
+  <div class="panel form-panel">
+    <div class="panel-header">
+      <p class="eyebrow">Entrar</p>
+      <h2>Acesse sua conta</h2>
+      <p>Entre como familiar ou cuidador.</p>
+    </div>
+    <form action="/login" method="POST" class="stack-form">
+      <label>
+        E-mail
+        <input type="email" name="email" placeholder="nome@exemplo.com" required>
+      </label>
+      <label>
+        Senha
+        <input type="password" name="password" placeholder="••••••••" required>
+      </label>
+      <button type="submit" class="btn btn-primary btn-block">Entrar</button>
+    </form>
+    <p class="muted-text">Ainda não possui conta? <a href="/cadastro">Criar agora</a></p>
+  </div>
+</section>
+<%- include('../partials/footer') %>

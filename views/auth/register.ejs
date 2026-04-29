@@ -1,0 +1,66 @@
+<%- include('../partials/header', { title }) %>
+<section class="auth-grid register-layout">
+  <div class="hero-card">
+    <p class="eyebrow">Novo cadastro</p>
+    <h1>Crie uma conta e faça parte da rede Cuida+.</h1>
+    <p>
+      Escolha o perfil ideal para sua jornada na plataforma e mantenha o projeto pronto
+      para expansão futura sem perder a simplicidade do MVP.
+    </p>
+  </div>
+  <div class="panel form-panel wide">
+    <div class="panel-header">
+      <p class="eyebrow">Criar conta</p>
+      <h2>Cadastro inicial</h2>
+      <p>Campos do cuidador são opcionais e aparecem abaixo.</p>
+    </div>
+    <form action="/cadastro" method="POST" class="stack-form two-columns">
+      <label>
+        Nome completo
+        <input type="text" name="full_name" required>
+      </label>
+      <label>
+        E-mail
+        <input type="email" name="email" required>
+      </label>
+      <label>
+        Telefone
+        <input type="text" name="phone" placeholder="(61) 99999-9999" required>
+      </label>
+      <label>
+        Perfil
+        <select name="role" required>
+          <option value="family">Familiar / Responsável</option>
+          <option value="caregiver">Cuidador</option>
+        </select>
+      </label>
+      <label>
+        Senha
+        <input type="password" name="password" minlength="6" required>
+      </label>
+      <label>
+        Confirmar senha
+        <input type="password" name="confirm_password" minlength="6" required>
+      </label>
+      <label>
+        Cidade (para cuidador)
+        <input type="text" name="city">
+      </label>
+      <label>
+        Anos de experiência (cuidador)
+        <input type="number" name="experience_years" min="0" max="50">
+      </label>
+      <label>
+        Valor por hora (cuidador)
+        <input type="number" name="hourly_rate" min="0" step="0.01">
+      </label>
+      <label class="col-span-2">
+        Mini biografia (cuidador)
+        <textarea name="bio" rows="4" placeholder="Descreva sua experiência, diferenciais e disponibilidade."></textarea>
+      </label>
+      <button type="submit" class="btn btn-primary btn-block col-span-2">Criar conta</button>
+    </form>
+    <p class="muted-text">Já possui conta? <a href="/login">Entrar</a></p>
+  </div>
+</section>
+<%- include('../partials/footer') %>

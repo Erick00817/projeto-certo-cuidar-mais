@@ -1,0 +1,50 @@
+<%- include('../partials/header', { title }) %>
+<section class="page-heading">
+  <div>
+    <p class="eyebrow">Cadastro clínico inicial</p>
+    <h1>Novo idoso</h1>
+    <p>Preencha as informações essenciais para o acompanhamento.</p>
+  </div>
+</section>
+<section class="panel form-panel">
+  <form action="/familia/idosos" method="POST" class="stack-form two-columns">
+    <label>
+      Nome completo
+      <input type="text" name="full_name" required>
+    </label>
+    <label>
+      Data de nascimento
+      <input type="date" name="birth_date" required>
+    </label>
+    <label>
+      Gênero
+      <select name="gender">
+        <option value="">Selecione</option>
+        <option value="Feminino">Feminino</option>
+        <option value="Masculino">Masculino</option>
+        <option value="Outro">Outro</option>
+      </select>
+    </label>
+    <label>
+      Contato de emergência
+      <input type="text" name="emergency_contact_name">
+    </label>
+    <label>
+      Telefone do contato
+      <input type="text" name="emergency_contact_phone">
+    </label>
+    <label class="col-span-2">
+      Observações de saúde
+      <textarea name="health_notes" rows="4" placeholder="Condições gerais, uso contínuo de medicamentos, cuidados recorrentes."></textarea>
+    </label>
+    <label class="col-span-2">
+      Alergias e restrições
+      <textarea name="allergies" rows="3"></textarea>
+    </label>
+    <div class="action-group col-span-2">
+      <a href="/familia/idosos" class="btn btn-outline">Cancelar</a>
+      <button type="submit" class="btn btn-primary">Salvar cadastro</button>
+    </div>
+  </form>
+</section>
+<%- include('../partials/footer') %>

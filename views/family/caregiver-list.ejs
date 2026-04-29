@@ -1,0 +1,62 @@
+<%- include('../partials/header', { title }) %>
+<section class="page-heading">
+  <div>
+    <p class="eyebrow">Rede de atendimento</p>
+    <h1>Cuidadores disponíveis</h1>
+    <p>Selecione um profissional e envie uma solicitação de atendimento.</p>
+  </div>
+</section>
+
+<section class="card-grid caregivers-grid">
+  <% caregivers.forEach((caregiver) => { %>
+    <article class="entity-card caregiver-card">
+      <div>
+        <div class="task-topline">
+          <h2><%= caregiver.full_name %></h2>
+          <% if (caregiver.verified) { %>
+            <span class="pill verified">Verificado</span>
+          <% } %>
+        </div>
+        <p><strong>Cidade:</strong> <%= caregiver.city || 'Não informada' %></p>
+        <p><strong>Experiência:</strong> <%= caregiver.experience_years %> anos</p>
+        <p><strong>Valor/hora:</strong> R$ <%= Number(caregiver.hourly_rate).toFixed(2) %></p>
+        <p><strong>Status:</strong> <%= caregiver.availability_status %></p>
+        <p class="caregiver-bio"><%= caregiver.bio %></p>
+      </div>
+      <form action="/familia/cuidadores/<%= caregiver.id %>/solicitacoes" method="POST" class="stack-form slim-form">
+        <label>
+          Idoso
+          <select name="elderly_id" required>
+            <option value="">Selecione</option>
+            <% elderlies.forEach((elderly) => { %>
+              <option value="<%= elderly.id %>"><%= elderly.full_name %></option>
+            <% }) %>
+          </select>
+        </label>
+        <label>
+          Data do serviço
+          <input type="date" name="service_date" required>
+        </label>
+        <label>
+          Turno
+          <select name="service_shift" required>
+            <option value="Manhã">Manhã</option>
+            <option value="Tarde">Tarde</option>
+            <option value="Noite">Noite</option>
+            <option value="Integral">Integral</option>
+          </select>
+        </label>
+        <label>
+          Local
+          <input type="text" name="location" placeholder="Cidade / bairro" required>
+        </label>
+        <label>
+          Observações
+          <textarea name="notes" rows="3" placeholder="Necessidades específicas, rotina, perfil desejado."></textarea>
+        </label>
+        <button type="submit" class="btn btn-primary btn-block">Enviar solicitação</button>
+      </form>
+    </article>
+  <% }) %>
+</section>
+<%- include('../partials/footer') %>
